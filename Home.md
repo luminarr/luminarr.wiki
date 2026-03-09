@@ -8,6 +8,7 @@ Welcome to the Luminarr wiki — documentation for the self-hosted movie collect
 - **[Architecture](Architecture)** — Technical reference: project structure, config, API, plugin system, quality model
 - **[Security](Security)** — Auth model, secret handling, SSRF protection, security headers
 - **[Testing](Testing)** — Test infrastructure, coverage map, and how to write new tests
+- **[Radarr API Compatibility](Radarr-API-Compatibility)** — Use Overseerr, Homepage, Home Assistant, and other tools with Luminarr's Radarr v3 API
 - **[Migrating from Radarr](Migrating-from-Radarr)** — Settings mapping and differences for Radarr users
 - **[Custom Scripts](Custom-Scripts)** — Execute scripts on movie events (grabs, imports, health changes)
 - **[Privacy](Privacy)** — What Luminarr does and doesn't do with your data
