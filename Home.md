@@ -7,6 +7,7 @@ Welcome to the Luminarr wiki — documentation for the self-hosted movie collect
 - **[Getting Started](Getting-Started)** — Installation, initial setup, and adding your first movies
 - **[Architecture](Architecture)** — Technical reference: project structure, config, API, plugin system, quality model
 - **[Security](Security)** — Auth model, secret handling, SSRF protection, security headers
+- **[Testing](Testing)** — Test infrastructure, coverage map, and how to write new tests
 - **[Migrating from Radarr](Migrating-from-Radarr)** — Settings mapping and differences for Radarr users
 - **[Custom Scripts](Custom-Scripts)** — Execute scripts on movie events (grabs, imports, health changes)
 - **[Privacy](Privacy)** — What Luminarr does and doesn't do with your data
