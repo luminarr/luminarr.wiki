@@ -97,12 +97,55 @@ Plugin tests use `httptest.NewServer` to simulate external services (Discord, Pl
 
 | Package | Tests | What's verified |
 |---|---|---|
-| `internal/api` | Integration tests | API endpoint handler integration with full DB |
+| `internal/api` | 59 integration tests | API endpoint handler integration with full DB (see below) |
 | `internal/config` | 4 tests | Config loading, API key generation, YAML persistence |
 | `internal/core/quality` | Tests | Quality comparison, preset resolution |
 | `internal/core/renamer` | Tests | Token replacement, path sanitization |
 | `internal/core/mediainfo` | Tests | ffprobe output parsing |
 | `internal/testutil` | Tests | Test infrastructure self-test |
+
+### API Integration Tests (59 tests)
+
+The integration test suite (`internal/api/integration_test.go`) builds a fully-wired chi/huma router backed by a real in-memory SQLite database, real service layers, and mock plugins. Every test sends HTTP requests through the full middleware stack (auth, routing, validation, serialization).
+
+**Test router wiring:** `newIntegrationRouterFromDB` creates and injects all services — quality profiles, quality definitions, libraries, movies, indexers, downloaders, queue, notifications, health, blocklist, stats, media management, download handling, and media servers.
+
+**Mock plugins:** `testIndexer` (torznab), `testDownloadClient` (qbittorrent), `testNotifier` (webhook), `testMediaServer` (plex) — all return success without hitting external services.
+
+| Domain | Tests | Endpoints covered |
+|---|---|---|
+| Auth | 4 | API key auth, missing key → 401, `Sec-Fetch-Site: same-origin` → 200, `cross-site` → 401 |
+| System | 4 | `GET /health`, `GET /status`, `GET /system/config`, `GET /system/config/apikey` |
+| Quality Profiles | 6 | Full CRUD: create, list, get, update, delete, get-after-delete → 404 |
+| Quality Definitions | 1 | `GET /quality-definitions` → returns list |
+| Libraries | 6 | Full CRUD: create, list, get, update, delete, get-after-delete → 404 |
+| Movies | 4 | Get by ID, update (PUT with required fields), delete → 204, get nonexistent → 404 |
+| Indexers | 4 | Create, list, update, delete |
+| Download Clients | 4 | Create, list, update, delete |
+| Notifications | 5 | Full CRUD: create, list, get, update, delete + test dispatch → 204 |
+| Media Servers | 5 | Full CRUD: create, list, get, update, delete + get-after-delete → 404 |
+| Blocklist | 2 | Empty list, clear empty → 204 |
+| Wanted | 2 | Missing (empty) with pagination, cutoff unmet (empty) |
+| Stats | 7 | All 7 endpoints: collection, quality, storage, decades, growth, genres, grabs |
+| History | 1 | Global history (empty) |
+| Media Management | 1 | Get default settings |
+| Download Handling | 2 | Get settings, remote path mappings (empty) |
+| Parse | 1 | `GET /parse?filename=Inception.2010.1080p` → parsed title + year |
+| Filesystem | 1 | `GET /fs/browse?path=/tmp` → directory listing |
+| Movie Lifecycle | 1 | Multi-step: create profile → library → movie → verify wanted/missing → update → delete → verify removed |
+| Hooks | 2 | `GET /hooks/download-clients/{id}/test`, `GET /hooks/indexers/{id}/test` |
+| Error Cases | 2 | Nonexistent movie GET → 404, notification GET → 404 |
+
+**Endpoints intentionally not integration-tested** (require external dependencies):
+
+- TMDB-dependent: movie lookup, refresh, suggestions, match, collections, search
+- External service tests: indexer/downloader/media-server test buttons (hit real services)
+- Filesystem-dependent: library scan, disk scan, candidates, file import, movie rename, file delete
+- Import: Radarr import (requires Radarr), interactive import (requires files)
+- Media server sync: Plex/Emby/Jellyfin sync + sections (requires running server)
+- System: updates (hits GitHub API), logs (requires LogBuffer), mediainfo scan-all (requires ffprobe)
+
+These are covered by targeted plugin unit tests (see Plugins section above).
 
 ---
 
