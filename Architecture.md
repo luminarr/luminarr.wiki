@@ -120,9 +120,48 @@ web/ui/                React source (Vite + TypeScript)
     api/               React Query hooks for each domain
     components/        Shared UI components
     layouts/Shell.tsx  Sidebar navigation + layout
+    lib/               Utilities (formatBytes, formatDate, sortReleases) + shared styles
     pages/             Page components (dashboard, settings/*)
     types/index.ts     TypeScript interfaces matching Go API shapes
 ```
+
+---
+
+## Frontend Architecture
+
+The frontend is a React SPA built with Vite + TypeScript. All styling uses inline styles with CSS custom properties (`var(--color-*)`).
+
+### Shared components
+
+| Component | Location | Purpose |
+|-----------|----------|---------|
+| `QualityBadge` | `components/QualityBadge.tsx` | Resolution + source badge (accepts either a `Release["quality"]` object or separate `source`/`resolution` props) |
+| `StatusBadge` | `components/StatusBadge.tsx` | Download status pill (downloading/queued/completed/paused/failed/removed) |
+| `Pill` | `components/Pill.tsx` | Boolean ok/not-ok indicator (e.g. "Healthy" / "Unhealthy") |
+| `ScoreChip` | `components/ScoreChip.tsx` | Score breakdown tooltip chip |
+| `IndexerPill` | `components/IndexerPill.tsx` | Indexer name pill |
+| `ErrorBoundary` | `components/ErrorBoundary.tsx` | Route-level error boundary with retry |
+| `RangeSlider` | `components/RangeSlider.tsx` | Three-thumb range slider for quality size definitions |
+| `DirPicker` | `components/DirPicker.tsx` | Filesystem directory browser modal |
+| `CommandPalette` | `components/command-palette/` | Cmd+K command palette with fuzzy search |
+
+### Shared utilities
+
+| Export | Location | Purpose |
+|--------|----------|---------|
+| `formatBytes` | `lib/utils.ts` | Human-readable byte formatting |
+| `formatDate` | `lib/utils.ts` | Relative date formatting ("2h ago", "Mar 10") |
+| `sortReleases` | `lib/utils.ts` | Sort releases by seeds/size/age |
+| `card`, `sectionHeader` | `lib/styles.ts` | Shared CSS-in-JS objects for card containers and section headers |
+
+### Conventions
+
+- **Styling:** inline styles + CSS custom properties only. No Tailwind, no CSS modules. Hover effects use `onMouseEnter`/`onMouseLeave` (matching `Shell.tsx` pattern).
+- **Colors:** always `var(--color-*)` — never raw hex values. Foreground on accent backgrounds uses `var(--color-accent-fg)`.
+- **Loading states:** skeleton screens (`.skeleton` CSS class), never spinners.
+- **Error states:** handled inline, never swallowed silently.
+- **Empty states:** explicit messaging, never invisible.
+- **Types:** no `any`, no untyped assertions. TypeScript interfaces in `types/index.ts` mirror Go API response shapes.
 
 ---
 
