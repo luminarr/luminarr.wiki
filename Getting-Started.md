@@ -383,6 +383,27 @@ For external integrations (scripts, Home Assistant, etc.), find your API key in 
 
 ---
 
+## Keyboard Shortcuts
+
+### Command Palette
+
+Press **Ctrl+K** (or **Cmd+K** on macOS) to open the command palette — a quick-launch dialog for navigating pages, searching movies, and triggering actions.
+
+The palette uses fuzzy matching, so you don't need to type an exact substring. For example:
+
+| You type | Finds |
+|----------|-------|
+| `settings` | App Settings, System, Libraries, etc. |
+| `qp` | Quality Profiles |
+| `dwcl` | Download Clients |
+| `rss` | Run RSS Sync |
+
+Results are ranked by match quality — label matches rank above keyword-only matches, and consecutive/word-boundary hits score higher.
+
+You can also search for movies by title directly from the palette (requires 2+ characters). Movies already in your library are tagged so you can jump straight to their detail page.
+
+---
+
 ## Next Steps
 
 - Browse the [Architecture](Architecture) docs for internals
