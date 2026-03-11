@@ -88,6 +88,15 @@ Pick a preset (e.g. "HD-1080p x265") or build a custom profile. Set a **cutoff**
 
 Luminarr supports **Torznab** and **Newznab** protocols. If you use Prowlarr or Jackett, add each indexer with its URL and API key. Click **Test** to verify the connection.
 
+**Seed limits (torrent indexers only):** For private trackers that require minimum seeding, you can configure per-indexer seed criteria:
+
+| Field | Description |
+|-------|-------------|
+| **Seed Ratio** | Target upload ratio (e.g. 2.0). 0 = use download client default |
+| **Seed Time (minutes)** | Minimum seeding duration (e.g. 120). 0 = no time limit |
+
+After Luminarr imports a file, it automatically tells your download client (qBittorrent, Deluge, or Transmission) to enforce these limits on the torrent.
+
 ### 4. Add a download client
 
 **Settings → Download Clients → Add Client**

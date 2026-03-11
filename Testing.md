@@ -68,6 +68,8 @@ Plugin tests use `httptest.NewServer` to simulate external services (Discord, Pl
 | `internal/core/stats` | 14 tests | Collection stats, quality distribution, storage totals/snapshots, decade distribution, library growth, genre distribution, snapshot pruning |
 | `internal/core/movie` | 20+ tests | Add/Get/List/Delete, duplicate detection, degraded mode, file management, wanted/cutoff-unmet |
 | `internal/core/downloader` | 14 tests | CRUD, test/add, priority ordering, unknown kind rejection |
+| `internal/core/seedenforcer` | 7 tests | Happy path, NZB skip, missing IDs, zero criteria, non-SeedLimiter client, SetSeedLimits error, wrong event type |
+| `internal/core/indexer` | 20+ tests | CRUD, search, grab history, ExtractSeedCriteria (both/ratio-only/time-only/empty/nil), GetSeedCriteria |
 
 ### Plugins (Phase 3)
 
@@ -82,9 +84,9 @@ Plugin tests use `httptest.NewServer` to simulate external services (Discord, Pl
 | `plugins/notifications/telegram` | 3 tests | Notify, error handling, markdown formatting |
 | `plugins/notifications/pushover` | 3 tests | Notify, error handling, priority |
 | `plugins/notifications/command` | 5 tests | Script execution, stdin JSON, env vars, timeout, path traversal rejection |
-| `plugins/downloaders/qbittorrent` | 6 tests | Login, add torrent, status mapping, queue listing |
-| `plugins/downloaders/deluge` | 6 tests | JSON-RPC auth, status, queue, magnet add, remove, state mapping |
-| `plugins/downloaders/transmission` | 4 tests | RPC auth, add, status |
+| `plugins/downloaders/qbittorrent` | 9 tests | Login, add torrent, status mapping, queue listing, SetSeedLimits (happy path, zero values, auth failure) |
+| `plugins/downloaders/deluge` | 9 tests | JSON-RPC auth, status, queue, magnet add, remove, state mapping, SetSeedLimits (happy path, zero no-op, RPC error) |
+| `plugins/downloaders/transmission` | 7 tests | RPC auth, add, status, SetSeedLimits (happy path, zero values, torrent not found) |
 | `plugins/downloaders/sabnzbd` | 4 tests | API key auth, add NZB, queue |
 | `plugins/downloaders/nzbget` | 4 tests | XML-RPC, add, status |
 | `plugins/indexers/torznab` | 5 tests | XML search parsing, caps, test |
